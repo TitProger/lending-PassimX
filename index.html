@@ -13,7 +13,7 @@
         <div class="nav-logo">
             <img src="uploud/5298911151662428889.jpg" alt="PassimX Logo">
         </div>
-        <div class="nav-menu">
+        <div class="nav-menu" id="navMenu">
             <a href="#home">Home</a>
             <a href="#features">Features</a>
             <a href="#security">Security</a>
@@ -22,6 +22,9 @@
         </div>
         <div class="nav-right">
             <button class="language-toggle">RU/EN</button>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="ri-menu-line"></i>
+            </button>
         </div>
     </nav>
 
@@ -210,10 +213,37 @@
         const languageToggle = document.querySelector('.language-toggle');
         let currentLang = 'RU';
 
-        languageToggle.addEventListener('click', function() {
-            currentLang = currentLang === 'RU' ? 'EN' : 'RU';
-            this.textContent = currentLang === 'RU' ? 'RU/EN' : 'EN/RU';
-        });
+        if (languageToggle) {
+            languageToggle.addEventListener('click', function() {
+                currentLang = currentLang === 'RU' ? 'EN' : 'RU';
+                this.textContent = currentLang === 'RU' ? 'RU/EN' : 'EN/RU';
+            });
+        }
+
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        if (mobileMenuToggle && navMenu) {
+            mobileMenuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                const icon = this.querySelector('i');
+                if (navMenu.classList.contains('active')) {
+                    icon.className = 'ri-close-line';
+                } else {
+                    icon.className = 'ri-menu-line';
+                }
+            });
+
+            // Close menu when clicking on a link
+            navMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                    const icon = mobileMenuToggle.querySelector('i');
+                    icon.className = 'ri-menu-line';
+                });
+            });
+        }
     </script>
 </body>
 </html>

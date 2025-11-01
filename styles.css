@@ -30,7 +30,7 @@ body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background-color: #0a0e27;
     color: #ffffff;
-    width: 1920px;
+    width: 100%;
     overflow-x: hidden;
 }
 
@@ -49,7 +49,7 @@ nav {
     justify-content: space-between;
     padding: 0 60px;
     z-index: 1000;
-    width: 1920px;
+    width: 100%;
 }
 
 .nav-logo {
@@ -104,6 +104,21 @@ nav {
 .language-toggle:hover {
     background: rgba(0, 212, 255, 0.2);
     border-color: #00d4ff;
+}
+
+.mobile-menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px;
+    transition: color 0.3s ease;
+}
+
+.mobile-menu-toggle:hover {
+    color: #00d4ff;
 }
 
 /* Hero Section */
@@ -497,13 +512,260 @@ footer {
     font-size: 14px;
 }
 
-@media (max-width: 1920px) {
-    body {
+/* Media Queries for Responsive Design */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-cards {
+        gap: 20px;
+    }
+
+    .feature-card {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .about-content {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .about-left,
+    .about-right {
+        flex: 1;
+    }
+
+    .footer-container {
+        flex-wrap: wrap;
+        gap: 40px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    nav {
+        padding: 0 20px;
+        height: 70px;
+    }
+
+    .nav-logo img {
+        height: 40px;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: rgba(10, 14, 39, 0.95);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-menu.active {
+        transform: translateX(0);
+    }
+
+    .nav-menu a {
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-menu a:last-child {
+        border-bottom: none;
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    .language-toggle {
+        display: none;
+    }
+
+    .hero {
+        margin-top: 70px;
+        min-height: calc(100vh - 70px);
+        background-attachment: scroll;
+    }
+
+    .hero-content {
+        padding: 0 20px;
+    }
+
+    .hero-headline {
+        font-size: 36px;
+    }
+
+    .hero-subheadline {
+        font-size: 18px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 60px;
         width: 100%;
     }
 
-    nav {
+    .btn {
         width: 100%;
+        max-width: 300px;
+    }
+
+    .hero-cards {
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .feature-card {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 180px;
+        padding: 25px;
+    }
+
+    .technologies {
+        padding: 60px 0;
+        background-attachment: scroll;
+    }
+
+    .tech-container {
+        padding: 0 20px;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    .section-subtitle {
+        font-size: 16px;
+        margin-bottom: 40px;
+    }
+
+    .tech-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .tech-card {
+        min-height: auto;
+        padding: 25px;
+    }
+
+    .about {
+        padding: 60px 0;
+        background-attachment: scroll;
+    }
+
+    .about-container {
+        padding: 0 20px;
+    }
+
+    .about-title {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+
+    .about-content {
+        flex-direction: column;
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+
+    .about-section-title {
+        font-size: 20px;
+    }
+
+    .about-paragraph {
+        font-size: 14px;
+    }
+
+    .feature-item {
+        font-size: 14px;
+    }
+
+    .community-title {
+        font-size: 24px;
+    }
+
+    .social-icons {
+        gap: 15px;
+    }
+
+    .social-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+    footer {
+        padding: 40px 20px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 30px;
+        align-items: flex-start;
+    }
+
+    .footer-column {
+        width: 100%;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    nav {
+        padding: 0 15px;
+    }
+
+    .hero-headline {
+        font-size: 28px;
+    }
+
+    .hero-subheadline {
+        font-size: 16px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .about-title {
+        font-size: 28px;
+    }
+
+    .community-title {
+        font-size: 20px;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 12px 24px;
+        min-width: auto;
     }
 }
 
